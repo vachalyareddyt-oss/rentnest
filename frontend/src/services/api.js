@@ -6,7 +6,7 @@ export const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5
 
 export const api = axios.create({
   baseURL: API_URL,
-  timeout: 20000,
+  timeout: 45000,
 });
 
 api.interceptors.request.use((config) => {
@@ -41,5 +41,16 @@ export function resolveMediaUrl(url) {
 }
 
 export function extractErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
-  return err?.response?.data?.message || err?.message || fallback;
+  if (err?.response?.data?.message) return err.response.data.message;
+  if (err?.code === 'ERR_NETWORK' || err?.message === 'Network Error') {
+    const isLocalhostApi = API_URL.includes('localhost') || API_URL.includes('127.0.0.1');
+    const isDeployed =
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (isLocalhostApi && isDeployed) {
+      return 'Backend server is not connected yet. Set VITE_API_URL in Vercel to your live Render backend URL.';
+    }
+    return 'Cannot reach the backend server right now. If it is hosted on Render free tier, please wait 30 seconds for it to wake up and try again.';
+  }
+  return err?.message || fallback;
 }

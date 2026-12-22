@@ -67,17 +67,17 @@
 .via-\[\#0f2942\]\/75 { --tw-gradient-via: rgb(41 37 36 / 0.72) !important; }
 .to-\[\#0b1e33\]\/45 { --tw-gradient-to: rgb(180 83 9 / 0.35) !important; }
 
-/* Ant Design primary buttons feel warm, tactile & bouncy */
+/* Ant Design primary buttons feel warm, tactile & bouncy (without breaking loading/layout) */
 .ant-btn {
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.22s ease,
-              background-color 0.2s ease !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
 }
 .ant-btn:hover:not(:disabled) {
-  transform: translateY(-2px) scale(1.025);
+  transform: translateY(-1px) scale(1.015);
 }
 .ant-btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.95) !important;
+  transform: translateY(1px) scale(0.96);
 }
 .ant-btn-primary {
   box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
@@ -226,15 +226,10 @@
   animation: rnTapRipple 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Smooth scroll-reveal entrance */
+/* Remove stuck-opacity risk: keep sections crisp & always visible */
 .rn-reveal {
-  opacity: 0;
-  transform: translateY(22px) scale(0.99);
-  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
-}
-.rn-reveal.rn-revealed {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
 }
 
 /* Respect reduced motion preferences */
