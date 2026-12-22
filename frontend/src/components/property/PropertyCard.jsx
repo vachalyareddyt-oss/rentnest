@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, MapPin, BedDouble, Maximize2, Sofa, Box, GraduationCap, Trees, Briefcase, TrainFront } from 'lucide-react';
 import { useWishlist } from '../../context/WishlistContext';
 import { resolveMediaUrl } from '../../services/api';
 import { formatPriceLabel } from '../../utils/format';
+import { triggerHaptic } from '../../utils/haptics';
 
 function AdvantageChip({ item }) {
   const iconMap = {
@@ -24,13 +25,14 @@ function AdvantageChip({ item }) {
 export function PropertyCard({ property }) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const saved = isWishlisted(property._id);
+  const [popHeart, setPopHeart] = useState(false);
   const coverImage = resolveMediaUrl(property.images?.[0]?.url);
   const topAdvantages = (property.nearbyAdvantages || []).filter((a) =>
     ['School', 'Park', 'Office / IT Park', 'Metro / Transit', 'College'].includes(a.type)
   ).slice(0, 3);
 
   return (
-    <div className="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+    <div className="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-amber-300 rn-bounce rn-interactive flex flex-col">
       {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         <Link to={`/properties/${property._id}`} className="block w-full h-full">
@@ -78,14 +80,17 @@ export function PropertyCard({ property }) {
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
+            triggerHaptic('heart');
+            setPopHeart(false);
+            requestAnimationFrame(() => setPopHeart(true));
             toggleWishlist(property._id);
           }}
           aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-all cursor-pointer ${
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-all active:scale-90 cursor-pointer ${
             saved
               ? 'bg-rose-500 text-white'
               : 'bg-white/90 text-slate-600 hover:bg-white hover:text-rose-500'
-          }`}
+          } ${popHeart ? 'rn-heart-pop' : ''}`}
         >
           <Heart size={16} fill={saved ? 'currentColor' : 'none'} />
         </button>

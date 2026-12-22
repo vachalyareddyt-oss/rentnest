@@ -2,50 +2,55 @@ import React from 'react';
 
 export function BrandLogo({ variant = 'light', size = 'md' }) {
   const isDarkBg = variant === 'dark';
-  const iconSize = size === 'sm' ? 30 : size === 'lg' ? 42 : 36;
+  const iconSize = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
   const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2.5 select-none rn-logo-hover transition-transform active:scale-95">
       <svg
         width={iconSize}
         height={iconSize}
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+        className="shrink-0 drop-shadow-sm"
       >
         <rect
           width="40"
           height="40"
-          rx="11"
-          fill={isDarkBg ? '#0d9488' : '#0f2942'}
+          rx="13"
+          fill={isDarkBg ? '#f59e0b' : '#1c1917'}
         />
+        {/* Warm roof */}
         <path
-          d="M10 19.5L20 11L30 19.5"
-          stroke="#ffffff"
-          strokeWidth="2.6"
+          d="M9.5 19.5L20 10.5L30.5 19.5"
+          stroke={isDarkBg ? '#1c1917' : '#facc15'}
+          strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {/* Cozy house walls */}
         <path
-          d="M13.5 18V28C13.5 28.8284 14.1716 29.5 15 29.5H25C25.8284 29.5 26.5 28.8284 26.5 28V18"
-          stroke={isDarkBg ? '#ccfbf1' : '#2dd4bf'}
+          d="M13.5 18.5V27.5C13.5 28.8807 14.6193 30 16 30H24C25.3807 30 26.5 28.8807 26.5 27.5V18.5"
+          stroke="#ffffff"
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {/* Friendly warm smile curve */}
         <path
-          d="M17.5 29.5V23.5C17.5 22.6716 18.1716 22 19 22H21C21.8284 22 22.5 22.6716 22.5 23.5V29.5"
-          stroke="#ffffff"
-          strokeWidth="2.2"
+          d="M16.5 23.8C17.4 25.3 18.6 26 20 26C21.4 26 22.6 25.3 23.5 23.8"
+          stroke={isDarkBg ? '#1c1917' : '#fde047'}
+          strokeWidth="2.3"
           strokeLinecap="round"
-          strokeLinejoin="round"
         />
+        {/* Cute window dots */}
+        <circle cx="17.2" cy="20.4" r="1.2" fill={isDarkBg ? '#1c1917' : '#fde047'} />
+        <circle cx="22.8" cy="20.4" r="1.2" fill={isDarkBg ? '#1c1917' : '#fde047'} />
       </svg>
       <span className={`font-display font-extrabold tracking-tight ${textSize} leading-none`}>
-        <span className={isDarkBg ? 'text-white' : 'text-[#0f2942]'}>Rent</span>
-        <span className="text-[#0d9488]">Nest</span>
+        <span className={isDarkBg ? 'text-white' : 'text-[#1c1917]'}>Rent</span>
+        <span className={isDarkBg ? 'text-[#fde047]' : 'text-[#ca8a04]'}>Nest</span>
       </span>
     </span>
   );

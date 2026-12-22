@@ -6,6 +6,7 @@ import { SocketProvider } from './context/SocketContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { InteractiveFX } from './components/common/InteractiveFX';
 import { PublicLayout } from './layouts/PublicLayout';
 
 const HomePage = lazy(() => import('./pages/public/HomePage').then((m) => ({ default: m.HomePage })));
@@ -47,6 +48,7 @@ function PageLoader() {
 export default function App() {
   return (
     <ErrorBoundary>
+      <InteractiveFX />
       <AuthProvider>
         <SocketProvider>
           <WishlistProvider>

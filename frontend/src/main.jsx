@@ -8,22 +8,28 @@ import './styles/index.css';
 
 const theme = {
   token: {
-    colorPrimary: '#0d9488',
-    colorInfo: '#0f2942',
-    colorLink: '#0d9488',
-    colorSuccess: '#059669',
-    colorWarning: '#d97706',
+    colorPrimary: '#eab308',
+    colorInfo: '#1c1917',
+    colorLink: '#ca8a04',
+    colorSuccess: '#16a34a',
+    colorWarning: '#f59e0b',
     colorError: '#dc2626',
-    borderRadius: 10,
+    colorBgLayout: '#fffdf7',
+    borderRadius: 14,
     fontFamily: '"Inter", "Plus Jakarta Sans", system-ui, sans-serif',
   },
   components: {
     Button: {
-      fontWeight: 600,
+      fontWeight: 700,
+      primaryColor: '#1c1917',
+      borderRadius: 12,
     },
     Table: {
-      headerBg: '#f8fafc',
-      headerColor: '#0f2942',
+      headerBg: '#fefce8',
+      headerColor: '#1c1917',
+    },
+    Card: {
+      borderRadiusLG: 18,
     },
   },
 };
